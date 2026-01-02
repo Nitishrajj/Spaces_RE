@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNR Real Estate</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline CSS (no external styles.css needed) -->
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --bg-card: #020617;
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.12);
+      --primary-dark: #0ea5e9;
+      --accent: #a855f7;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.35);
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.85);
+      --container-width: 1120px;
+      --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.22), transparent 55%),
+        var(--bg-soft);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0.3rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav a {
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 0.25rem;
+      transition: color 0.18s ease;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.18s ease;
+    }
+
+    .nav a:hover {
+      color: #f9fafb;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.7rem 0 3.2rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.7rem;
+      margin: 0 0 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-text p {
+      margin: 0 0 1.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      display: block;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .section {
+      padding: 2.6rem 0 3.1rem;
+    }
+
+    .section-alt {
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 1));
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.1rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.9rem;
+    }
+
+    .section-header p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* PROMO BANNER (flashy slogans) */
+    .promo-banner {
+      margin-bottom: 2rem;
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      background: radial-gradient(circle at left, rgba(56, 189, 248, 0.18), transparent 60%),
+                  radial-gradient(circle at right, rgba(168, 85, 247, 0.22), transparent 60%),
+                  rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .promo-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .promo-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .promo-badge {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.92);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: promoPulse 2.2s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    .promo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #15803d);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    @keyframes promoPulse {
+      0%, 100% {
+        opacity: 0.75;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+    }
+
+    /* VIDEOS GRID */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .video-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 55%),
+                  var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.9rem 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.95);
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 ratio */
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.5);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 18px;
+    }
+
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .video-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: 2.7rem;
+      align-items: center;
+    }
+
+    .about-inner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat {
+      background: radial-gradient(circle at top, rgba(168, 85, 247, 0.16), transparent 60%), rgba(15, 23, 42, 0.95);
+      border-radius: 18px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-inner {
+      max-width: 760px;
+    }
+
+    .contact-form {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 1.7rem 1.6rem;
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 0.6rem 0.75rem;
+      font: inherit;
+      outline: none;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease,
+        transform 0.08s ease;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.98);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.65rem 1.3rem;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        background 0.16s ease,
+        color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      color: #0b1120;
+      box-shadow: 0 22px 55px rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 26px 70px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 1.3rem 0 1.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.98);
+      margin-top: 1.4rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .about-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.6rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-image {
+        order: -1;
+      }
+
+      .videos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .videos-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">MNR<span>Homes</span></div>
+      <nav class="nav">
+        <a href="#hero">Home</a>
+        <a href="#listings">Listings</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>
+          Invest in the
+          <span style="
+            background: linear-gradient(120deg, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+          ">Future</span>
+          of Vizag
+        </h1>
+        <p>
+          Vizag is transforming with large-scale projects like the multi-phase Google AI data centre,
+          upcoming Vizag Metro, Bhogapuram International Airport and growing IT, port and industrial
+          corridors. Position your investment today in locations that can benefit from tomorrow’s growth.
+        </p>
+
+        <a href="#listings" class="btn-primary">Explore Vizag Opportunities</a>
+      </div>
+      <div class="hero-image">
+        <img src="images/vizagImage.png" alt="MNR Vizag Investment" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Listings / Promo + Videos -->
+  <section id="listings" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Invest Early in Vizag</h2>
+        <p>Emerging tech hub, coastal lifestyle, and rapidly growing residential demand.</p>
+      </div>
+
+      <!-- Flashy promo banner with slogans -->
+      <div class="promo-banner">
+        <div class="promo-inner">
+          <span class="promo-label">Why Vizag?</span>
+          <div class="promo-badges">
+            <span class="promo-badge">
+              <span class="promo-dot"></span>
+              Vizag’s Transformation Has Begun. Invest Before the Curve.
+            </span>
+            <span class="promo-badge">
+              <span class="promo-dot"></span>
+              Tomorrow’s Smart City — Today’s Best Investment
+            </span>
+            <span class="promo-badge">
+              <span class="promo-dot"></span>
+              Where Coastal Lifestyle Meets India’s Fastest-Growing Tech Corridor
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos grid -->
+      <div class="videos-grid">
+        <!-- Video 1 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <!-- Replace VIDEO_ID_1 with your own YouTube video ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_1"
+              title="Vizag real estate overview"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Why Vizag is the Next Big Realty Destination</div>
+          <div class="video-caption">
+            Learn how infrastructure, IT expansion and the new Google AI Hub are boosting demand around key corridors.
+          </div>
+        </article>
+
+        <!-- Video 2 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <!-- Replace VIDEO_ID_2 with your own YouTube video ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_2"
+              title="Properties near Google AI Hub Vizag"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Properties Around Google AI Hub, Vizag</div>
+          <div class="video-caption">
+            Explore upcoming apartments and gated communities strategically located near the Google AI campus zone.
+          </div>
+        </article>
+
+        <!-- Video 3 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <!-- Replace VIDEO_ID_3 with your own YouTube video ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_3"
+              title="Investing in Vizag"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-title">Come Invest in Vizag: Coastal Growth Story</div>
+          <div class="video-caption">
+            A quick look at long-term appreciation, rental potential, and lifestyle advantages in Visakhapatnam.
+          </div>
+        </article>
+      </div>
+
+      <!-- Brochure Section -->
+      <div style="
+        margin-top: 2.8rem;
+        background: rgba(15,23,42,0.96);
+        border-radius: 22px;
+        padding: 1.6rem;
+        border: 1px solid rgba(148,163,184,0.55);
+        box-shadow: 0 22px 55px rgba(15,23,42,0.85);
+        text-align: center;
+      ">
+        <h2 style="margin-bottom: 1rem;">MNR Vizag Investment Brochure</h2>
+        <p style="color:#9ca3af; margin-bottom: 1.4rem;">
+          Explore our curated investment plans, growth corridors and premium site offerings around Vizag’s AI, airport and coastal belts.
+        </p>
+
+        <img
+          src="images/firstBrochureMNR.jpeg"
+          alt="MNR Vizag Investment Brochure"
+          style="
+            width: 100%;
+            max-width: 750px;
+            border-radius: 18px;
+            border: 1px solid rgba(148,163,184,0.45);
+            box-shadow: 0 24px 55px rgba(15,23,42,0.9);
+          "
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section section-alt">
+    <div class="container about-inner">
+      <div>
+        <h2>About MNR</h2>
+        <p>
+          MNR is a modern real-estate agency focused on Visakhapatnam, helping families,
+          professionals and NRIs secure high-potential land, plots and projects in and around the city.
+        </p>
+        <p>
+          With local experts, transparent processes, and deep market knowledge, we help you make
+          smart investments in Vizag today that can benefit you and your future generations tomorrow.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number">250+</span>
+          <span class="stat-label">Homes Sold</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container contact-inner">
+      <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Looking to buy, invest, or explore Vizag real estate? Send us a message and we’ll get back to you.</p>
+      </div>
+
+      <!-- Netlify-friendly form -->
+      <form name="contact" method="POST" data-netlify="true" class="contact-form">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your Name" required />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91-" />
+          </div>
+          <div class="form-field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest">
+              <option>Buying</option>
+              <option>Investing near Google AI Hub</option>
+              <option>Coastal / Sea-view homes</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us what you're looking for in Vizag..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> MNR Real Estate. All rights reserved.</p>
+      <p>Made with ♥</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
